@@ -40,7 +40,7 @@ settings:
   tag_stalled_torrents: True # Tags any downloading torrents that are stalled with the user defined stalledDL tag when running the tag_update command
   stalled_tag: stalledDL # Tag applied to torrents in stalledDL state when tag_stalled_torrents: true.
   rem_unregistered_filter_completed: false # Restrict the rem_unregistered command to completed torrents only.
-  rem_unregistered_ignore_list: # Ignores a list of words found in the status of the tracker when running rem_unregistered command and will not remove the torrent if matched
+  rem_unregistered_ignore_list: [] # Ignores a list of words found in the status of the tracker when running rem_unregistered command and will not remove the torrent if matched
   rem_unregistered_grace_minutes: 10 # Minimum age in minutes to protect newly added torrents from removal when a tracker reports unregistered. Set to 0 to disable.
   rem_unregistered_max_torrents: 10 # Maximum number of torrents to remove per tracker per run. Set to 0 to disable.
 
