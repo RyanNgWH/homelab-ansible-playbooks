@@ -8,6 +8,7 @@ services:
     volumes:
       # Do not edit the next line. If you want to change the media storage location on your system, edit the value of UPLOAD_LOCATION in the .env file
       - ${UPLOAD_LOCATION}:/data
+      - {{ nfs_mounts.petal.mount_point }}/immich/cache:/cache
       - /etc/localtime:/etc/localtime:ro
     env_file:
       - .env
@@ -39,14 +40,14 @@ services:
 
   redis:
     container_name: immich-redis
-    image: docker.io/valkey/valkey:9@sha256:c123e3715db63d06d4ad6964884037aa0d5d4d703939b9929954112889708e1d
+    image: docker.io/valkey/valkey:9@sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91
     healthcheck:
       test: redis-cli ping | grep -q PONG || exit 1
     restart: unless-stopped
 
   database:
     container_name: immich-postgres
-    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
     env_file:
       - .env
     environment:
